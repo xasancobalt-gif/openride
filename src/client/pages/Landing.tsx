@@ -413,7 +413,7 @@ export default function Landing() {
                 <Badge tone="neutral">Leaflet + OSM</Badge>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a className="btn btn-dark" href="https://github.com/openride/openride" target="_blank" rel="noreferrer">
+                <a className="btn btn-dark" href="https://github.com/xasancobalt-gif/openride" target="_blank" rel="noreferrer">
                   <Icon name="github" size={16} /> View the repository
                 </a>
                 <Link to="/legal/terms" className="btn btn-outline">Licence & terms</Link>
@@ -427,7 +427,7 @@ export default function Landing() {
                 <span className="ml-2 font-mono text-[11px]" style={{ color: 'var(--ink-3)' }}>self-host</span>
               </div>
               <pre className="overflow-x-auto p-4 font-mono text-[12px] leading-relaxed" style={{ color: 'var(--ink-2)' }}>
-{`git clone https://github.com/openride/openride
+{`git clone https://github.com/xasancobalt-gif/openride
 cd openride
 cp .env.example .env
 npm install
@@ -469,9 +469,9 @@ npm run build && npm start
               </div>
               <div>
                 <p className="mb-2 font-semibold" style={{ color: 'var(--ink)' }}>Community</p>
-                <a href="https://github.com/openride/openride" className="mb-1.5 block" style={{ color: 'var(--ink-3)' }} target="_blank" rel="noreferrer">GitHub</a>
-                <a href="https://github.com/openride/openride/blob/main/CONTRIBUTING.md" className="mb-1.5 block" style={{ color: 'var(--ink-3)' }} target="_blank" rel="noreferrer">Contributing</a>
-                <a href="https://github.com/openride/openride/blob/main/SECURITY.md" className="mb-1.5 block" style={{ color: 'var(--ink-3)' }} target="_blank" rel="noreferrer">Security</a>
+                <a href="https://github.com/xasancobalt-gif/openride" className="mb-1.5 block" style={{ color: 'var(--ink-3)' }} target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://github.com/xasancobalt-gif/openride/blob/main/CONTRIBUTING.md" className="mb-1.5 block" style={{ color: 'var(--ink-3)' }} target="_blank" rel="noreferrer">Contributing</a>
+                <a href="https://github.com/xasancobalt-gif/openride/blob/main/SECURITY.md" className="mb-1.5 block" style={{ color: 'var(--ink-3)' }} target="_blank" rel="noreferrer">Security</a>
               </div>
             </div>
           </div>

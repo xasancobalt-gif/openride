@@ -6,7 +6,7 @@ contributions to a high standard on privacy and clarity — not on ceremony.
 ## Getting set up
 
 ```bash
-git clone https://github.com/openride/openride.git
+git clone https://github.com/xasancobalt-gif/openride.git
 cd openride
 npm install
 cp .env.example .env      # NODE_ENV=development

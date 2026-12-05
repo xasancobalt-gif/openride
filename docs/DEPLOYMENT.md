@@ -20,7 +20,7 @@ OpenRide is a single Node process plus a SQLite file. That makes deployment bori
 
 ```bash
 # as a deployment user
-git clone https://github.com/openride/openride.git /srv/openride
+git clone https://github.com/xasancobalt-gif/openride.git /srv/openride
 cd /srv/openride
 npm ci --omit=dev || npm install --omit=dev
 cp .env.example .env

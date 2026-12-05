@@ -124,7 +124,7 @@ the moderation console.
 ## Quick start
 
 ```bash
-git clone https://github.com/openride/openride.git
+git clone https://github.com/xasancobalt-gif/openride.git
 cd openride
 npm install
 cp .env.example .env
