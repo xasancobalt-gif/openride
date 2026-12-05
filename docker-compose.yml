@@ -1,0 +1,21 @@
+# Minimal self-hosted setup: one container, one volume, TLS terminated by your proxy.
+services:
+  openride:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"     # put Caddy/nginx/Traefik in front for HTTPS
+    environment:
+      NODE_ENV: production
+      PORT: "8787"
+      DB_PATH: /data/openride.db
+      COOKIE_SECURE: "1"
+      DEMO_MODE: "0"
+      TRUST_PROXY: "1"
+      # PUBLIC_URL: https://ride.example.org
+      # FRAME_ANCESTORS: "'self'"
+    volumes:
+      - openride-data:/data
+
+volumes:
+  openride-data:

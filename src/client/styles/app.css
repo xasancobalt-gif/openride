@@ -1,0 +1,390 @@
+/* Inter (SIL OFL 1.1) — self-hosted so the UI never waits on a font CDN. */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/InterVariable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — light and dark are first-class, both fully tuned.  */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #f4f4f1;
+  --bg-elevated: #fbfbf9;
+  --surface: #ffffff;
+  --surface-2: #f2f2ee;
+  --surface-3: #e9e9e3;
+  --border: #e2e1da;
+  --border-strong: #cfcec5;
+  --ink: #12151a;
+  --ink-2: #454b55;
+  --ink-3: #737a86;
+  --brand: #c8f751;
+  --brand-strong: #a8dd2d;
+  --brand-ink: #10160a;
+  --accent: #2563eb;
+  --danger: #d92d20;
+  --warn: #b54708;
+  --ok: #067647;
+  --map-water: #dfe9f2;
+  --map-land: #f2f1ec;
+  --map-minor: #d9d7ce;
+  --map-major: #c2bfb2;
+  --map-motorway: #e8a074;
+  --map-label: #8b8a80;
+  --ring: rgba(37, 99, 235, 0.35);
+}
+
+.dark {
+  --bg: #08090b;
+  --bg-elevated: #0d0f12;
+  --surface: #11141a;
+  --surface-2: #171b22;
+  --surface-3: #1e242c;
+  --border: #232932;
+  --border-strong: #333c48;
+  --ink: #f3f4f2;
+  --ink-2: #b6bdc7;
+  --ink-3: #7d8794;
+  --brand: #c8f751;
+  --brand-strong: #d9ff6b;
+  --brand-ink: #0e1407;
+  --accent: #7aa2ff;
+  --danger: #ff6b5e;
+  --warn: #f7b267;
+  --ok: #4ade80;
+  --map-water: #0e1a24;
+  --map-land: #0f1319;
+  --map-minor: #1c232c;
+  --map-major: #2b3542;
+  --map-motorway: #6b4a34;
+  --map-label: #59636f;
+  --ring: rgba(200, 247, 81, 0.35);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+/* Focus visibility that respects both themes */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border;
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .card-flat {
+    @apply rounded-2xl border;
+    background: var(--bg-elevated);
+    border-color: var(--border);
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-150 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-50;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: var(--brand-ink);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 24px -12px rgba(200, 247, 81, 0.7);
+  }
+  .btn-primary:hover {
+    background: var(--brand-strong);
+  }
+  .btn-dark {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-dark:hover {
+    opacity: 0.9;
+  }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-3);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-outline:hover {
+    background: var(--surface-2);
+  }
+  .btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
+  }
+  .btn-danger:hover {
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+
+  .input {
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm transition-colors;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .input::placeholder {
+    color: var(--ink-3);
+  }
+  .input:focus {
+    border-color: var(--border-strong);
+    background: var(--surface);
+    outline: 2px solid var(--ring);
+    outline-offset: 0;
+  }
+  .input-error {
+    border-color: var(--danger) !important;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium;
+    color: var(--ink-2);
+  }
+  .hint {
+    @apply mt-1 text-xs;
+    color: var(--ink-3);
+  }
+  .err {
+    @apply mt-1 text-xs font-medium;
+    color: var(--danger);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors;
+    border-color: var(--border);
+    color: var(--ink-2);
+    background: var(--surface);
+  }
+  .chip-active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+
+  .kbd {
+    @apply rounded border px-1.5 py-0.5 font-mono text-[11px];
+    border-color: var(--border);
+    color: var(--ink-2);
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 37%, var(--surface-2) 63%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: var(--brand-strong);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Leaflet integration                                                 */
+/* ------------------------------------------------------------------ */
+.leaflet-container {
+  background: var(--map-land) !important;
+  font-family: inherit;
+  outline: none;
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  color: var(--ink-3) !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px 0 0 0;
+  backdrop-filter: blur(6px);
+}
+.leaflet-control-attribution a {
+  color: var(--ink-2) !important;
+}
+.leaflet-bar {
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--tw-shadow, none);
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: var(--surface);
+}
+.leaflet-bar a {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-bottom-color: var(--border) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 16px !important;
+}
+.leaflet-bar a:hover {
+  background: var(--surface-2) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid var(--border);
+  padding: 2px;
+}
+.leaflet-popup-content {
+  margin: 10px 12px !important;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.leaflet-popup-tip {
+  background: var(--surface) !important;
+  border: 1px solid var(--border);
+}
+.leaflet-popup-close-button {
+  color: var(--ink-3) !important;
+  padding: 8px 8px 0 0 !important;
+}
+
+/* Custom marker */
+.or-marker {
+  background: transparent;
+  border: none;
+}
+.or-marker-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.or-marker-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  opacity: 0.45;
+  animation: pulseRing 2.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+.or-marker-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--brand);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+}
+.or-marker-dot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.or-marker-dot.is-selected {
+  border-color: var(--ink);
+  background: var(--brand);
+  color: var(--brand-ink);
+  transform: scale(1.12);
+}
+.or-marker--approx .or-marker-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.14) 0 3px, transparent 3px 6px);
+  border-radius: 999px;
+}
+.or-marker-me .or-marker-dot {
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  border-color: #fff;
+  border-width: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* Motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Safe-area padding for iOS bottom nav */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
